@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calendario Laboral 2026-2027</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 30px;
+    color: #2c3e50;
+  }
+  h1 {
+    text-align: center;
+    color: #1a2634;
+    margin-bottom: 25px;
+  }
+  .table-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+  }
+  thead th {
+    background: #1a2634;
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  tbody td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #e6e9ed;
+    cursor: pointer;
+  }
+  tbody tr:nth-child(even) {
+    background: #fafbfc;
+  }
+  tbody tr:hover {
+    background: #eef3f8;
+  }
+  td.semana, td.fecha {
+    font-weight: 600;
+    color: #34495e;
+    white-space: nowrap;
+  }
+  .badge {
+    display: inline-block;
+    min-width: 52px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .G1 {
+    background: #d6eaf8;
+    color: #1a5276;
+  }
+  .G2 {
+    background: #d5f5e3;
+    color: #1e7e4f;
+  }
+  .DISPO {
+    background: #fdebd0;
+    color: #9a5b00;
+  }
+  .legend {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .legend span.badge {
+    margin-right: 6px;
+  }
+
+  tbody td.row-highlight {
+    background: #fff9c4 !important;
+  }
+  tbody td.col-highlight {
+    background: #fff9c4 !important;
+  }
+  tbody td.cell-active {
+    background: #fff176 !important;
+    box-shadow: inset 0 0 0 2px #f9a825;
+    font-weight: 700;
+  }
+  thead th.col-highlight-head {
+    background: #f9a825 !important;
+  }
+  tbody td.semana.row-highlight-label,
+  tbody td.fecha.row-highlight-label {
+    background: #fff9c4 !important;
+    font-weight: 700;
+  }
+
+  #btnFeriados, #btnInfo {
+    background: #1a2634;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: background 0.2s ease, transform 0.1s ease;
+    margin: 0 6px;
+  }
+  #btnFeriados:hover, #btnInfo:hover {
+    background: #26374d;
+    transform: translateY(-1px);
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px 28px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  .modal-box h2 {
+    margin-top: 0;
+    color: #1a2634;
+    font-size: 20px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: #6b7a8f;
+  }
+  .modal-close:hover {
+    color: #1a2634;
+  }
+  .holiday-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-top: 10px;
+  }
+  .holiday-table th {
+    text-align: center;
+    background: #f4f6f8;
+    padding: 8px 10px;
+    color: #1a2634;
+  }
+  .holiday-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e6e9ed;
+  }
+
+  .crew-popup-title { margin:0 0 4px; }
+  .crew-popup-sub { color:#6b7a8f; font-size:13.5px; margin:0 0 14px; }
+  .crew-popup-row { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px solid #e6e9ed; font-size:14px; }
+  .crew-popup-row:last-child { border-bottom:none; }
+  .crew-popup-row span:first-child { color:#6b7a8f; }
+  .crew-popup-row span:last-child { text-align:right; font-weight:600; color:#1a2634; }
+  .crew-popup-hol { background:#fff9c4; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:13.5px; color:#7a5b00; }
+  .crew-popup-hol ul { margin:6px 0 0; padding-left:18px; }
+
+  .filtros { max-width:1100px; margin:0 auto 18px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; }
+  .filtro-anio { background:#fff; color:#1a2634; border:2px solid #1a2634; padding:8px 20px; border-radius:8px; font-size:13.5px; font-weight:700; cursor:pointer; transition:all .2s ease; }
+  .filtro-anio:hover { background:#eef3f8; }
+  .filtro-anio.active { background:#1a2634; color:#fff; }
+  .filtro-mes { background:#fff; color:#1a2634; border:2px solid #1a2634; padding:6px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; transition:all .2s ease; }
+  .filtro-mes:hover { background:#eef3f8; }
+  .filtro-mes.active { background:#1a2634; color:#fff; }
+  .filtro-cuad { padding:7px 12px; border-radius:8px; border:2px solid #1a2634; font-size:13px; font-weight:600; color:#1a2634; background:#fff; cursor:pointer; }
+  .sin-resultados { text-align:center; color:#6b7a8f; padding:16px; display:none; }
+  .pago-si { color:#1e7e4f; font-weight:600; }
+  .pago-no { color:#9a5b00; font-weight:600; }
+  .fer-tabs { display:flex; gap:8px; margin:4px 0 6px; }
+  .fer-tab { background:#fff; color:#1a2634; border:2px solid #1a2634; padding:6px 22px; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s ease; }
+  .fer-tab:hover { background:#eef3f8; }
+  .fer-tab.active { background:#1a2634; color:#fff; }
+</style>
+</head>
+<body>
+
+<h1>Calendario Laboral 2026 &ndash; 2027</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+  <button id="btnFeriados" onclick="document.getElementById('modalFeriados').style.display='flex'">
+    📅 Ver días festivos
+  </button>
+  <button id="btnInfo" onclick="document.getElementById('modalInfo').style.display='flex'">
+    ℹ️ Información general
+  </button>
+</div>
+
+<div class="filtros" id="filtros">
+  <button class="filtro-anio active" data-anio="todos">Todos</button>
+  <button class="filtro-anio" data-anio="2026">2026</button>
+  <button class="filtro-anio" data-anio="2027">2027</button>
+  <select class="filtro-cuad" id="filtroMes" aria-label="Filtrar por mes">
+    <option value="todos">Todos los meses</option>
+    <option value="1">Enero</option>
+    <option value="2">Febrero</option>
+    <option value="3">Marzo</option>
+    <option value="4">Abril</option>
+    <option value="5">Mayo</option>
+    <option value="6">Junio</option>
+    <option value="7">Julio</option>
+    <option value="8">Agosto</option>
+    <option value="9">Setiembre</option>
+    <option value="10">Octubre</option>
+    <option value="11">Noviembre</option>
+    <option value="12">Diciembre</option>
+  </select>
+  <select class="filtro-cuad" id="filtroCuad" aria-label="Filtrar por cuadrilla">
+    <option value="todas">Todas las cuadrillas</option>
+  </select>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+  <th>Semana</th>
+  <th>Inicio</th>
+  <th>Fin</th>
+  <th>283</th>
+  <th>166</th>
+  <th>99</th>
+  <th>281</th>
+  <th>262</th>
+  <th>185</th>
+  <th>186</th>
+</tr>
+</thead>
+<tbody>
+<tr data-year="2026"><td class="semana">10</td><td class="fecha">02/03/2026</td><td class="fecha">08/03/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">11</td><td class="fecha">09/03/2026</td><td class="fecha">15/03/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">12</td><td class="fecha">16/03/2026</td><td class="fecha">22/03/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">13</td><td class="fecha">23/03/2026</td><td class="fecha">29/03/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">14</td><td class="fecha">30/03/2026</td><td class="fecha">05/04/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">15</td><td class="fecha">06/04/2026</td><td class="fecha">12/04/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">16</td><td class="fecha">13/04/2026</td><td class="fecha">19/04/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">17</td><td class="fecha">20/04/2026</td><td class="fecha">26/04/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">18</td><td class="fecha">27/04/2026</td><td class="fecha">03/05/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">19</td><td class="fecha">04/05/2026</td><td class="fecha">10/05/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">20</td><td class="fecha">11/05/2026</td><td class="fecha">17/05/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">21</td><td class="fecha">18/05/2026</td><td class="fecha">24/05/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">22</td><td class="fecha">25/05/2026</td><td class="fecha">31/05/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">23</td><td class="fecha">01/06/2026</td><td class="fecha">07/06/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">24</td><td class="fecha">08/06/2026</td><td class="fecha">14/06/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">25</td><td class="fecha">15/06/2026</td><td class="fecha">21/06/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">26</td><td class="fecha">22/06/2026</td><td class="fecha">28/06/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">27</td><td class="fecha">29/06/2026</td><td class="fecha">05/07/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">28</td><td class="fecha">06/07/2026</td><td class="fecha">12/07/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">29</td><td class="fecha">13/07/2026</td><td class="fecha">19/07/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">30</td><td class="fecha">20/07/2026</td><td class="fecha">26/07/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">31</td><td class="fecha">27/07/2026</td><td class="fecha">02/08/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">32</td><td class="fecha">03/08/2026</td><td class="fecha">09/08/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">33</td><td class="fecha">10/08/2026</td><td class="fecha">16/08/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">34</td><td class="fecha">17/08/2026</td><td class="fecha">23/08/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">35</td><td class="fecha">24/08/2026</td><td class="fecha">30/08/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">36</td><td class="fecha">31/08/2026</td><td class="fecha">06/09/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">37</td><td class="fecha">07/09/2026</td><td class="fecha">13/09/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">38</td><td class="fecha">14/09/2026</td><td class="fecha">20/09/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">39</td><td class="fecha">21/09/2026</td><td class="fecha">27/09/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">40</td><td class="fecha">28/09/2026</td><td class="fecha">04/10/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">41</td><td class="fecha">05/10/2026</td><td class="fecha">11/10/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">42</td><td class="fecha">12/10/2026</td><td class="fecha">18/10/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">43</td><td class="fecha">19/10/2026</td><td class="fecha">25/10/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">44</td><td class="fecha">26/10/2026</td><td class="fecha">01/11/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">45</td><td class="fecha">02/11/2026</td><td class="fecha">08/11/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">46</td><td class="fecha">09/11/2026</td><td class="fecha">15/11/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">47</td><td class="fecha">16/11/2026</td><td class="fecha">22/11/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2026"><td class="semana">48</td><td class="fecha">23/11/2026</td><td class="fecha">29/11/2026</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">49</td><td class="fecha">30/11/2026</td><td class="fecha">06/12/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">50</td><td class="fecha">07/12/2026</td><td class="fecha">13/12/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">51</td><td class="fecha">14/12/2026</td><td class="fecha">20/12/2026</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2026"><td class="semana">52</td><td class="fecha">21/12/2026</td><td class="fecha">27/12/2026</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2026"><td class="semana">53</td><td class="fecha">28/12/2026</td><td class="fecha">03/01/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">1</td><td class="fecha">04/01/2027</td><td class="fecha">10/01/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">2</td><td class="fecha">11/01/2027</td><td class="fecha">17/01/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">3</td><td class="fecha">18/01/2027</td><td class="fecha">24/01/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">4</td><td class="fecha">25/01/2027</td><td class="fecha">31/01/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">5</td><td class="fecha">01/02/2027</td><td class="fecha">07/02/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">6</td><td class="fecha">08/02/2027</td><td class="fecha">14/02/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">7</td><td class="fecha">15/02/2027</td><td class="fecha">21/02/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">8</td><td class="fecha">22/02/2027</td><td class="fecha">28/02/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">9</td><td class="fecha">01/03/2027</td><td class="fecha">07/03/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">10</td><td class="fecha">08/03/2027</td><td class="fecha">14/03/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">11</td><td class="fecha">15/03/2027</td><td class="fecha">21/03/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">12</td><td class="fecha">22/03/2027</td><td class="fecha">28/03/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">13</td><td class="fecha">29/03/2027</td><td class="fecha">04/04/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">14</td><td class="fecha">05/04/2027</td><td class="fecha">11/04/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">15</td><td class="fecha">12/04/2027</td><td class="fecha">18/04/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">16</td><td class="fecha">19/04/2027</td><td class="fecha">25/04/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">17</td><td class="fecha">26/04/2027</td><td class="fecha">02/05/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">18</td><td class="fecha">03/05/2027</td><td class="fecha">09/05/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">19</td><td class="fecha">10/05/2027</td><td class="fecha">16/05/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">20</td><td class="fecha">17/05/2027</td><td class="fecha">23/05/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">21</td><td class="fecha">24/05/2027</td><td class="fecha">30/05/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">22</td><td class="fecha">31/05/2027</td><td class="fecha">06/06/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">23</td><td class="fecha">07/06/2027</td><td class="fecha">13/06/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">24</td><td class="fecha">14/06/2027</td><td class="fecha">20/06/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">25</td><td class="fecha">21/06/2027</td><td class="fecha">27/06/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">26</td><td class="fecha">28/06/2027</td><td class="fecha">04/07/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">27</td><td class="fecha">05/07/2027</td><td class="fecha">11/07/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">28</td><td class="fecha">12/07/2027</td><td class="fecha">18/07/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">29</td><td class="fecha">19/07/2027</td><td class="fecha">25/07/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">30</td><td class="fecha">26/07/2027</td><td class="fecha">01/08/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">31</td><td class="fecha">02/08/2027</td><td class="fecha">08/08/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">32</td><td class="fecha">09/08/2027</td><td class="fecha">15/08/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">33</td><td class="fecha">16/08/2027</td><td class="fecha">22/08/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">34</td><td class="fecha">23/08/2027</td><td class="fecha">29/08/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">35</td><td class="fecha">30/08/2027</td><td class="fecha">05/09/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">36</td><td class="fecha">06/09/2027</td><td class="fecha">12/09/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">37</td><td class="fecha">13/09/2027</td><td class="fecha">19/09/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">38</td><td class="fecha">20/09/2027</td><td class="fecha">26/09/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">39</td><td class="fecha">27/09/2027</td><td class="fecha">03/10/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">40</td><td class="fecha">04/10/2027</td><td class="fecha">10/10/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">41</td><td class="fecha">11/10/2027</td><td class="fecha">17/10/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">42</td><td class="fecha">18/10/2027</td><td class="fecha">24/10/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">43</td><td class="fecha">25/10/2027</td><td class="fecha">31/10/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">44</td><td class="fecha">01/11/2027</td><td class="fecha">07/11/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">45</td><td class="fecha">08/11/2027</td><td class="fecha">14/11/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">46</td><td class="fecha">15/11/2027</td><td class="fecha">21/11/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">47</td><td class="fecha">22/11/2027</td><td class="fecha">28/11/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">48</td><td class="fecha">29/11/2027</td><td class="fecha">05/12/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">49</td><td class="fecha">06/12/2027</td><td class="fecha">12/12/2027</td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td></tr>
+<tr data-year="2027"><td class="semana">50</td><td class="fecha">13/12/2027</td><td class="fecha">19/12/2027</td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td></tr>
+<tr data-year="2027"><td class="semana">51</td><td class="fecha">20/12/2027</td><td class="fecha">26/12/2027</td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td></tr>
+<tr data-year="2027"><td class="semana">52</td><td class="fecha">27/12/2027</td><td class="fecha">02/01/2028</td><td><span class="badge G2">G2</span></td><td><span class="badge DISPO">DISPO</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td><td><span class="badge G2">G2</span></td><td><span class="badge G1">G1</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="sin-resultados" id="sinResultados">No hay semanas para esta combinación de filtros.</p>
+
+<div class="legend">
+  <div><span class="badge G1">G1</span> Grupo 1</div>
+  <div><span class="badge G2">G2</span> Grupo 2</div>
+  <div><span class="badge DISPO">DISPO</span> Disponible</div>
+</div>
+
+<script>
+  (function() {
+    var table = document.querySelector('.table-wrapper table');
+    var headerCells = table.querySelectorAll('thead th');
+    var rows = table.querySelectorAll('tbody tr');
+    var activeCell = null;
+
+    function clearHighlights() {
+      table.querySelectorAll('.row-highlight, .col-highlight, .cell-active, .row-highlight-label, .col-highlight-head')
+        .forEach(function(el) {
+          el.classList.remove('row-highlight', 'col-highlight', 'cell-active', 'row-highlight-label', 'col-highlight-head');
+        });
+    }
+
+    rows.forEach(function(row) {
+      var cells = row.querySelectorAll('td');
+      cells.forEach(function(cell, colIndex) {
+        if (colIndex < 3) return;
+        cell.addEventListener('click', function() {
+          var isSame = activeCell === cell;
+          clearHighlights();
+          if (isSame) {
+            activeCell = null;
+            return;
+          }
+          activeCell = cell;
+
+          cells.forEach(function(c, i) {
+            if (i < 3) {
+              c.classList.add('row-highlight-label');
+            } else {
+              c.classList.add('row-highlight');
+            }
+          });
+
+          rows.forEach(function(r) {
+            var rc = r.querySelectorAll('td')[colIndex];
+            if (rc) rc.classList.add('col-highlight');
+          });
+          if (headerCells[colIndex]) headerCells[colIndex].classList.add('col-highlight-head');
+
+          cell.classList.add('cell-active');
+        });
+      });
+    });
+  })();
+</script>
+
+<div class="modal-overlay" id="modalFeriados">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modalFeriados').style.display='none'">&times;</button>
+    <h2>Días Festivos &ndash; Costa Rica</h2>
+    <div class="fer-tabs">
+      <button class="fer-tab active" data-fer="2026">2026</button>
+      <button class="fer-tab" data-fer="2027">2027</button>
+    </div>
+    <div class="fer-panel" data-fer="2026">
+    <div style="overflow-x:auto;">
+    <table class="holiday-table">
+      <thead>
+        <tr><th>Fecha</th><th>Celebración</th><th>Dispo</th><th>Horario</th></tr>
+      </thead>
+      <tbody>
+        <tr data-year="2026"><td>Jueves 2 de abril</td><td>Jueves Santo</td><td>166</td><td>99</td></tr>
+        <tr data-year="2026"><td>Viernes 3 de abril</td><td>Viernes Santo</td><td>166</td><td>185</td></tr>
+        <tr data-year="2026"><td>Sábado 11 de abril</td><td>Día de Juan Santamaría</td><td>99</td><td>262</td></tr>
+        <tr data-year="2026"><td>Viernes 1 de mayo</td><td>Día del Trabajador</td><td>185</td><td>186</td></tr>
+        <tr data-year="2026"><td>Sábado 25 de julio</td><td>Anexión del Partido de Nicoya</td><td>281</td><td>185</td></tr>
+        <tr data-year="2026"><td>Domingo 2 de agosto</td><td>Día de la Virgen de los Ángeles</td><td>262</td><td>262</td></tr>
+        <tr data-year="2026"><td>Sábado 15 de agosto</td><td>Día de la Madre</td><td>186</td><td>166</td></tr>
+        <tr data-year="2026"><td>Lunes 31 de agosto</td><td>Día de la Persona Negra y la Cultura Afrocostarricense</td><td>99</td><td>185</td></tr>
+        <tr data-year="2026"><td>Martes 15 de setiembre</td><td>Día de la Independencia</td><td>262</td><td>283</td></tr>
+        <tr data-year="2026"><td>Martes 1 de diciembre</td><td>Día de la Abolición del Ejército</td><td>166</td><td>99</td></tr>
+        <tr data-year="2026"><td>Viernes 25 de diciembre</td><td>Navidad</td><td>262</td><td>186</td></tr>
+        <tr data-year="2026"><td>Jueves 31 de diciembre</td><td>San Carlos Borromeo</td><td>185</td><td>281</td></tr>
+        <tr data-year="2027"><td>Viernes 1 de enero</td><td>Año Nuevo</td><td>185</td><td>262</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+    <div class="fer-panel" data-fer="2027" style="display:none;">
+    <div style="overflow-x:auto;">
+    <table class="holiday-table">
+      <thead>
+        <tr><th>Fecha</th><th>Celebración</th><th>Dispo</th><th>Horario</th></tr>
+      </thead>
+      <tbody>
+        <tr data-year="2027"><td>Viernes 1 de enero</td><td>Año Nuevo</td><td>185</td><td>262</td></tr>
+        <tr data-year="2027"><td>Jueves 25 de marzo</td><td>Jueves Santo</td><td>281</td><td>283</td></tr>
+        <tr data-year="2027"><td>Viernes 26 de marzo</td><td>Viernes Santo</td><td>281</td><td>186</td></tr>
+        <tr data-year="2027"><td>Domingo 11 de abril</td><td>Día de Juan Santamaría</td><td>185</td><td>283</td></tr>
+        <tr data-year="2027"><td>Sábado 1 de mayo</td><td>Día del Trabajador</td><td>166</td><td>281</td></tr>
+        <tr data-year="2027"><td>Domingo 25 de julio</td><td>Anexión del Partido de Nicoya</td><td>186</td><td>99</td></tr>
+        <tr data-year="2027"><td>Lunes 2 de agosto</td><td>Virgen de los Ángeles</td><td>166</td><td>186</td></tr>
+        <tr data-year="2027"><td>Domingo 15 de agosto</td><td>Día de la Madre</td><td>99</td><td>262</td></tr>
+        <tr data-year="2027"><td>Martes 31 de agosto</td><td>Día de la Persona Negra y la Cultura Afrocostarricense</td><td>185</td><td>166</td></tr>
+        <tr data-year="2027"><td>Miércoles 15 de setiembre</td><td>Día de la Independencia</td><td>283</td><td>99</td></tr>
+        <tr data-year="2027"><td>Miércoles 1 de diciembre</td><td>Abolición del Ejército</td><td>262</td><td>185</td></tr>
+        <tr data-year="2027"><td>Sábado 25 de diciembre</td><td>Navidad</td><td>283</td><td>99</td></tr>
+        <tr data-year="2027"><td>Viernes 31 de diciembre</td><td>San Carlos Borromeo</td><td>166</td><td>262</td></tr>
+        <tr data-year="2028"><td>Sábado 1 de enero de 2028</td><td>Año Nuevo</td><td>166</td><td>281</td></tr>
+      </tbody>
+    </table>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalInfo">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('modalInfo').style.display='none'">&times;</button>
+    <h2>Información General</h2>
+    <p style="background:#fdebd0; color:#9a5b00; border-radius:8px; padding:10px 14px; font-size:13.5px; margin:0 0 18px;">
+      <strong>Nota:</strong> El calendario está sujeto a cambios si se requiere.
+    </p>
+    <h3 style="color:#1a2634; font-size:15px; margin-bottom:10px;">Horarios de Trabajo</h3>
+    <div style="overflow-x:auto;">
+    <table class="holiday-table">
+      <thead>
+        <tr><th>Modalidad</th><th>Horario</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;"><span class="badge G1">G1</span></td>
+          <td><strong>Lunes a Jueves:</strong> 7:00 a 17:00<br><strong>Viernes:</strong> 7:00 a 15:00</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;"><span class="badge G2">G2</span></td>
+          <td><strong>Martes a Viernes:</strong> 8:00 a 18:00<br><strong>Sábado:</strong> 8:00 a 16:00</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;"><span class="badge DISPO">Disponible</span></td>
+          <td><strong>Lunes a Viernes:</strong> 11:00 a 19:00<br><strong>Sábado:</strong> 10:00 a 18:00<br><strong>Domingo:</strong> Disponible</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('modalFeriados').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+  document.getElementById('modalInfo').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.getElementById('modalFeriados').style.display = 'none';
+      document.getElementById('modalInfo').style.display = 'none';
+    }
+  });
+</script>
+
+
+<div class="modal-overlay" id="modalCuadrilla">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" onclick="document.getElementById('modalCuadrilla').style.display='none'">&times;</button>
+    <h2 class="crew-popup-title" id="cpTitle"></h2>
+    <p class="crew-popup-sub" id="cpSub"></p>
+    <div id="cpBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var HORARIOS = {
+    G1: 'Lun–Jue 7:00–17:00<br>Vie 7:00–15:00',
+    G2: 'Mar–Vie 8:00–18:00<br>Sáb 8:00–16:00',
+    DISPO: 'Lun–Vie 11:00–19:00<br>Sáb 10:00–18:00<br>Dom disponible'
+  };
+  var MESES = {enero:0,febrero:1,marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7,setiembre:8,septiembre:8,octubre:9,noviembre:10,diciembre:11};
+  var MES_ABR = ['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+
+  function parseDMY(s) { var p = s.split('/'); return new Date(+p[2], +p[1]-1, +p[0]); }
+
+  function leerFeriados() {
+    var out = [];
+    try {
+      var rows = document.querySelectorAll('#modalFeriados .holiday-table tbody tr');
+      for (var r = 0; r < rows.length; r++) {
+        var td = rows[r].getElementsByTagName('td');
+        if (td.length < 4) continue;
+        var partes = td[0].textContent.trim().split(' de ');
+        if (partes.length < 2) continue;
+        var palabras = partes[0].split(' ');
+        var dia = parseInt(palabras[palabras.length - 1], 10);
+        var mes = MESES[partes[1].toLowerCase()];
+        var anio = partes[2] ? parseInt(partes[2], 10) : null;
+        var ay = rows[r].getAttribute('data-year'); if (ay) anio = parseInt(ay, 10);
+        if (isNaN(dia) || mes === undefined) continue;
+        out.push({ dia: dia, mes: mes, anio: anio, nombre: td[1].textContent.trim(),
+                   dispo: td[2].textContent.trim(), horario: td[3].textContent.trim() });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function feriadosDe(feriados, crew, ini, fin) {
+    var res = [], vistos = {};
+    for (var i = 0; i < feriados.length; i++) {
+      var f = feriados[i];
+      var anios = f.anio ? [f.anio] : (ini.getFullYear() === fin.getFullYear() ? [ini.getFullYear()] : [ini.getFullYear(), fin.getFullYear()]);
+      for (var j = 0; j < anios.length; j++) {
+        var d = new Date(anios[j], f.mes, f.dia);
+        if (d >= ini && d <= fin && (f.dispo === crew || f.horario === crew)) {
+          var key = f.nombre + d.getTime() + (f.dispo === crew ? 'D' : 'H');
+          if (!vistos[key]) { vistos[key] = 1; res.push({ f: f, d: d, rol: f.dispo === crew ? 'DISPO' : 'Horario' }); }
+        }
+      }
+    }
+    return res;
+  }
+
+  var overlay = document.getElementById('modalCuadrilla');
+
+  function mostrar(cell) {
+    var tr = cell.parentNode;
+    var cells = tr.getElementsByTagName('td');
+    var idx = Array.prototype.indexOf.call(cells, cell);
+    if (idx < 3) return;
+    var table = tr.parentNode.parentNode;
+    var heads = table.getElementsByTagName('th');
+    var crew = heads[idx].textContent.trim();
+    var estado = cell.textContent.trim();
+    var semana = cells[0].textContent.trim();
+    var iniTxt = cells[1].textContent.trim(), finTxt = cells[2].textContent.trim();
+
+    document.getElementById('cpTitle').textContent = 'Cuadrilla ' + crew;
+    document.getElementById('cpSub').textContent = 'Semana ' + semana + ' · ' + iniTxt + ' al ' + finTxt;
+
+    var html = '<div class="crew-popup-row"><span>Estado</span><span><span class="badge ' + estado + '">' + estado + '</span></span></div>' +
+               '<div class="crew-popup-row"><span>Horario</span><span>' + (HORARIOS[estado] || '') + '</span></div>';
+    try {
+      var fer = feriadosDe(leerFeriados(), crew, parseDMY(iniTxt), parseDMY(finTxt));
+      if (fer.length) {
+        html += '<div class="crew-popup-hol"><strong>Feriados esta semana</strong><ul>';
+        for (var k = 0; k < fer.length; k++) {
+          html += '<li>' + fer[k].f.nombre + ' (' + fer[k].d.getDate() + ' ' + MES_ABR[fer[k].d.getMonth()] + ') &ndash; ' + (fer[k].rol === 'DISPO' ? 'por DISPO' : 'por horario') + '</li>';
+        }
+        html += '</ul></div>';
+      } else {
+        html += '<div class="crew-popup-hol" style="background:#eaf7ee; color:#1e7e4f;"><strong>Feriados esta semana</strong><br>La cuadrilla ' + crew + ' no trabaja ningún día festivo esta semana.</div>';
+      }
+    } catch (e) {}
+    document.getElementById('cpBody').innerHTML = html;
+    overlay.style.display = 'flex';
+  }
+
+  // Delegación de eventos: funciona con clic y con toque en cualquier celda de la tabla principal
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    while (t && t !== document && t.tagName !== 'TD') t = t.parentNode;
+    if (!t || t === document) return;
+    var wrap = t.closest ? t.closest('.table-wrapper') : null;
+    if (!wrap || !wrap.querySelector('thead')) return;
+    mostrar(t);
+  });
+
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.style.display = 'none'; });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') overlay.style.display = 'none'; });
+})();
+</script>
+
+<script>
+(function() {
+  var table = document.querySelector('.table-wrapper table');
+  var heads = table.querySelectorAll('thead th');
+  var rows = table.querySelectorAll('tbody tr');
+  var sel = document.getElementById('filtroCuad');
+  var anio = 'todos', mes = 'todos';
+
+  for (var i = 3; i < heads.length; i++) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = 'Cuadrilla ' + heads[i].textContent.trim();
+    sel.appendChild(o);
+  }
+
+  function dmy(s) { var p = s.split('/'); return new Date(+p[2], +p[1]-1, +p[0]); }
+
+  function aplicar() {
+    var anios = anio === 'todos' ? [2026, 2027] : [+anio], hay = 0;
+    rows.forEach(function(tr) {
+      var c = tr.children, visible = true;
+      if (anio !== 'todos' && tr.getAttribute('data-year') !== anio) visible = false;
+      if (visible && mes !== 'todos') {
+        var a = dmy(c[1].textContent.trim()), b = dmy(c[2].textContent.trim()), ok = false;
+        anios.forEach(function(y) {
+          var ini0 = new Date(y, +mes - 1, 1), fin0 = new Date(y, +mes, 0);
+          if (a <= fin0 && b >= ini0) ok = true;
+        });
+        visible = ok;
+      }
+      tr.style.display = visible ? '' : 'none';
+      if (visible) hay++;
+    });
+    document.getElementById('sinResultados').style.display = hay ? 'none' : 'block';
+    var col = sel.value;
+    for (var j = 3; j < heads.length; j++) {
+      var show = (col === 'todas' || +col === j) ? '' : 'none';
+      heads[j].style.display = show;
+      rows.forEach(function(tr) { tr.children[j].style.display = show; });
+    }
+  }
+
+  function activar(selector, btn) {
+    document.querySelectorAll(selector).forEach(function(x) { x.classList.remove('active'); });
+    btn.classList.add('active');
+  }
+  document.querySelectorAll('.filtro-anio').forEach(function(b) {
+    b.addEventListener('click', function() { activar('.filtro-anio', b); anio = b.getAttribute('data-anio'); aplicar(); });
+  });
+  document.getElementById('filtroMes').addEventListener('change', function() { mes = this.value; aplicar(); });
+  sel.addEventListener('change', aplicar);
+})();
+</script>
+
+<script>
+(function() {
+  var modal = document.getElementById('modalFeriados');
+  var tabs = modal.querySelectorAll('.fer-tab'), panels = modal.querySelectorAll('.fer-panel');
+  function ver(anio) {
+    tabs.forEach(function(t) { t.classList.toggle('active', t.getAttribute('data-fer') === anio); });
+    panels.forEach(function(p) { p.style.display = p.getAttribute('data-fer') === anio ? '' : 'none'; });
+  }
+  tabs.forEach(function(t) { t.addEventListener('click', function() { ver(t.getAttribute('data-fer')); }); });
+  document.getElementById('btnFeriados').addEventListener('click', function() {
+    var f = document.querySelector('.filtro-anio.active');
+    ver(f && f.getAttribute('data-anio') === '2027' ? '2027' : '2026');
+  });
+})();
+</script>
+
+</body>
+</html>
